@@ -1,0 +1,47 @@
+{
+  "name": "Example Broken Lead Sync",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "path": "lead-intake",
+        "authentication": "none"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Enrich Lead AI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "continueOnFail": true,
+      "parameters": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Insert Postgres",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [720, 300],
+      "parameters": {
+        "operation": "insert",
+        "table": "leads"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Enrich Lead AI", "type": "main", "index": 0 }]]
+    },
+    "Enrich Lead AI": {
+      "main": [[{ "node": "Insert Postgres", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {}
+}

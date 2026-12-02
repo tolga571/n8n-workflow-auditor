@@ -1,0 +1,26 @@
+{
+  "name": "n8n-workflow-auditor",
+  "version": "1.0.0",
+  "description": "Zero-dependency static auditor for n8n workflow JSON exports. Catches silent continueOnFail traps, missing errorWorkflows, unvalidated LLM outputs, and hardcoded secrets before production.",
+  "type": "module",
+  "bin": {
+    "n8n-audit": "./bin/n8n-audit.mjs"
+  },
+  "exports": {
+    ".": "./src/auditor.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/auditor.test.mjs"
+  },
+  "keywords": [
+    "n8n",
+    "workflow",
+    "audit",
+    "error-handling",
+    "reliability",
+    "linter",
+    "automation"
+  ],
+  "author": "Tolga Osmanli",
+  "license": "MIT"
+}
